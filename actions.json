@@ -1,0 +1,1096 @@
+{
+  "actions": [
+    {
+      "id": 1,
+      "titre": "Récupérer l’objet actif",
+      "description": "Accède à l’objet sélectionné.",
+      "code": "obj = bpy.context.active_object\nprint(obj.name)"
+    },
+    {
+      "id": 2,
+      "titre": "Changer couleur matériau",
+      "description": "Modifie la couleur diffuse du matériau actif.",
+      "code": "obj = bpy.context.active_object\nobj.active_material.diffuse_color = (1, 0, 0, 1)"
+    },
+    {
+      "id": 3,
+      "titre": "Ajouter un cube",
+      "description": "Ajoute un cube dans la scène.",
+      "code": "bpy.ops.mesh.primitive_cube_add()"
+    },
+    {
+      "id": 4,
+      "titre": "Déplacer objet X",
+      "description": "Déplace l’objet actif sur l’axe X.",
+      "code": "obj = bpy.context.active_object\nobj.location.x += 1"
+    },
+    {
+      "id": 5,
+      "titre": "Échelle +10%",
+      "description": "Augmente l’échelle de l’objet actif.",
+      "code": "obj = bpy.context.active_object\nobj.scale *= 1.1"
+    },
+    {
+      "id": 6,
+      "titre": "Créer matériau",
+      "description": "Ajoute un matériau vierge à l’objet.",
+      "code": "mat = bpy.data.materials.new('Mat')\nbpy.context.active_object.data.materials.append(mat)"
+    },
+    {
+      "id": 7,
+      "titre": "Couleur aléatoire",
+      "description": "Applique une couleur aléatoire.",
+      "code": "import random\nobj = bpy.context.active_object\nobj.active_material.diffuse_color = (random.random(), random.random(), random.random(), 1)"
+    },
+    {
+      "id": 8,
+      "titre": "10 cubes alignés",
+      "description": "Crée dix cubes espacés.",
+      "code": "for i in range(10):\n    bpy.ops.mesh.primitive_cube_add(location=(i*2, 0, 0))"
+    },
+    {
+      "id": 9,
+      "titre": "Animer position",
+      "description": "Créer une animation simple de translation.",
+      "code": "obj = bpy.context.active_object\nobj.location.x = 0\nobj.keyframe_insert('location', frame=1)\nobj.location.x = 2\nobj.keyframe_insert('location', frame=20)"
+    },
+    {
+      "id": 10,
+      "titre": "Renommer objet",
+      "description": "Renomme l’objet actif.",
+      "code": "bpy.context.active_object.name = 'Bloc_Jour'"
+    },
+    {
+      "id": 11,
+      "titre": "Créer collection",
+      "description": "Ajoute une nouvelle collection.",
+      "code": "col = bpy.data.collections.new('NouvelleCollection')\nbpy.context.scene.collection.children.link(col)"
+    },
+    {
+      "id": 12,
+      "titre": "Ajouter objet à collection",
+      "description": "Lie l’objet actif à une collection existante.",
+      "code": "obj = bpy.context.active_object\ncol = bpy.data.collections['NouvelleCollection']\ncol.objects.link(obj)"
+    },
+    {
+      "id": 13,
+      "titre": "Dupliquer objet",
+      "description": "Duplique un objet et sa mesh.",
+      "code": "obj = bpy.context.active_object\ndup = obj.copy()\ndup.data = obj.data.copy()\nbpy.context.collection.objects.link(dup)"
+    },
+    {
+      "id": 14,
+      "titre": "Appliquer rotation",
+      "description": "Applique la rotation actuelle de l’objet.",
+      "code": "bpy.ops.object.transform_apply(rotation=True)"
+    },
+    {
+      "id": 15,
+      "titre": "Rendre transparent",
+      "description": "Met l’objet en semi-transparence.",
+      "code": "mat = bpy.context.active_object.active_material\nmat.blend_method = 'BLEND'\nmat.alpha = 0.5"
+    },
+    {
+      "id": 16,
+      "titre": "Ajouter shape keys",
+      "description": "Crée deux shape keys.",
+      "code": "obj = bpy.context.active_object\nobj.shape_key_add(name='Base', from_mix=False)\nobj.shape_key_add(name='Modif', from_mix=False)"
+    },
+    {
+      "id": 17,
+      "titre": "Dictionnaire d’opérations",
+      "description": "Mapping actions → fonctions.",
+      "code": "def grow(o): o.scale *= 1.1\ndef shrink(o): o.scale *= 0.9\nops = {'grow': grow, 'shrink': shrink}\nops['grow'](bpy.context.active_object)"
+    },
+    {
+      "id": 18,
+      "titre": "Chemin du fichier .blend",
+      "description": "Affiche le chemin complet du fichier.",
+      "code": "print(bpy.data.filepath)"
+    },
+    {
+      "id": 19,
+      "titre": "Définir caméra active",
+      "description": "Active la caméra sélectionnée.",
+      "code": "bpy.context.scene.camera = bpy.context.active_object"
+    },
+    {
+      "id": 20,
+      "titre": "Changer énergie lumière",
+      "description": "Modifie l’intensité d’une lampe.",
+      "code": "light = bpy.data.objects['Light']\nlight.data.energy = 1000"
+    },
+    {
+      "id": 21,
+      "titre": "Vue Wireframe",
+      "description": "Passe l’affichage en wireframe.",
+      "code": "bpy.context.space_data.shading.type = 'WIREFRAME'"
+    },
+    {
+      "id": 22,
+      "titre": "Ajouter Subsurf",
+      "description": "Ajoute un modificateur Subdivision.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new(name='Sub', type='SUBSURF')"
+    },
+    {
+      "id": 23,
+      "titre": "Supprimer objet",
+      "description": "Supprime les objets sélectionnés.",
+      "code": "bpy.ops.object.delete()"
+    },
+    {
+      "id": 24,
+      "titre": "Vue caméra",
+      "description": "Active la vue caméra.",
+      "code": "for area in bpy.context.screen.areas:\n    if area.type == 'VIEW_3D':\n        area.spaces[0].region_3d.view_perspective = 'CAMERA'"
+    },
+    {
+      "id": 25,
+      "titre": "Export FBX",
+      "description": "Exporte la scène en FBX.",
+      "code": "bpy.ops.export_scene.fbx(filepath='export.fbx')"
+    },
+    {
+      "id": 26,
+      "titre": "Rendu image",
+      "description": "Réalise un rendu et l’enregistre.",
+      "code": "bpy.context.scene.render.filepath = 'rendu.png'\nbpy.ops.render.render(write_still=True)"
+    },
+    {
+      "id": 27,
+      "titre": "Animation rotation",
+      "description": "Anime une rotation complète.",
+      "code": "obj = bpy.context.active_object\nobj.rotation_euler = (0, 0, 0)\nobj.keyframe_insert('rotation_euler', frame=1)\nobj.rotation_euler = (0, 0, 6.28)\nobj.keyframe_insert('rotation_euler', frame=60)"
+    },
+    {
+      "id": 28,
+      "titre": "Objet existe ?",
+      "description": "Vérifie si un objet existe.",
+      "code": "print('Cube' in bpy.data.objects)"
+    },
+    {
+      "id": 29,
+      "titre": "Couleur blanche",
+      "description": "Applique une couleur blanche.",
+      "code": "obj = bpy.context.active_object\nobj.active_material.diffuse_color = (1, 1, 1, 1)"
+    },
+    {
+      "id": 30,
+      "titre": "UUID unique",
+      "description": "Génère un identifiant unique.",
+      "code": "import uuid\nprint(str(uuid.uuid4()))"
+    },
+    {
+      "id": 31,
+      "titre": "Grille de cubes",
+      "description": "Crée une grille 5×5.",
+      "code": "for x in range(5):\n    for y in range(5):\n        bpy.ops.mesh.primitive_cube_add(location=(x*2, y*2, 0))"
+    },
+    {
+      "id": 32,
+      "titre": "Déplacer sélection",
+      "description": "Déplace objets sélectionnés.",
+      "code": "for obj in bpy.context.selected_objects:\n    obj.location.z += 1"
+    },
+    {
+      "id": 33,
+      "titre": "Smooth shading",
+      "description": "Active le shading smooth.",
+      "code": "bpy.ops.object.shade_smooth()"
+    },
+    {
+      "id": 34,
+      "titre": "Lister matériaux",
+      "description": "Affiche tous les matériaux.",
+      "code": "for mat in bpy.data.materials:\n    print(mat.name)"
+    },
+    {
+      "id": 35,
+      "titre": "Changer couleur World",
+      "description": "Modifie la couleur de l’environnement.",
+      "code": "bpy.context.scene.world.color = (0.05, 0.05, 0.1)"
+    },
+    {
+      "id": 36,
+      "titre": "Lister objets",
+      "description": "Affiche type et nom des objets.",
+      "code": "for obj in bpy.data.objects:\n    print(obj.name, obj.type)"
+    },
+    {
+      "id": 37,
+      "titre": "Ajouter texte 3D",
+      "description": "Ajoute un texte dans la scène.",
+      "code": "bpy.ops.object.text_add()"
+    },
+    {
+      "id": 38,
+      "titre": "Modifier texte",
+      "description": "Change le contenu du texte.",
+      "code": "obj = bpy.context.active_object\nobj.data.body = 'Hello Python'"
+    },
+    {
+      "id": 39,
+      "titre": "Résolution HD",
+      "description": "Définit la résolution du rendu.",
+      "code": "bpy.context.scene.render.resolution_x = 1920\nbpy.context.scene.render.resolution_y = 1080"
+    },
+    {
+      "id": 40,
+      "titre": "Moteur Cycles",
+      "description": "Passe le moteur de rendu à Cycles.",
+      "code": "bpy.context.scene.render.engine = 'CYCLES'"
+    },
+    {
+      "id": 41,
+      "titre": "Passer en mode Édition",
+      "description": "Bascule l’objet sélectionné en mode Édition.",
+      "code": "bpy.ops.object.mode_set(mode='EDIT')"
+    },
+    {
+      "id": 42,
+      "titre": "Revenir en mode Objet",
+      "description": "Rebascule en mode Objet.",
+      "code": "bpy.ops.object.mode_set(mode='OBJECT')"
+    },
+    {
+      "id": 43,
+      "titre": "Sélectionner tout",
+      "description": "Sélectionne tous les objets de la scène.",
+      "code": "bpy.ops.object.select_all(action='SELECT')"
+    },
+    {
+      "id": 44,
+      "titre": "Désélectionner tout",
+      "description": "Désélectionne tous les objets.",
+      "code": "bpy.ops.object.select_all(action='DESELECT')"
+    },
+    {
+      "id": 45,
+      "titre": "Appliquer tous les transforms",
+      "description": "Applique position, rotation et échelle.",
+      "code": "bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)"
+    },
+    {
+      "id": 46,
+      "titre": "Nettoyer scene",
+      "description": "Supprime tous les objets de la scène.",
+      "code": "bpy.ops.object.select_all(action='SELECT')\nbpy.ops.object.delete()"
+    },
+    {
+      "id": 47,
+      "titre": "Ajouter une sphère UV",
+      "description": "Ajoute une UV Sphere classique.",
+      "code": "bpy.ops.mesh.primitive_uv_sphere_add()"
+    },
+    {
+      "id": 48,
+      "titre": "Ajouter un plan",
+      "description": "Crée un plan 2D.",
+      "code": "bpy.ops.mesh.primitive_plane_add()"
+    },
+    {
+      "id": 49,
+      "titre": "Ajouter un cylindre",
+      "description": "Ajoute un cylindre dans la scène.",
+      "code": "bpy.ops.mesh.primitive_cylinder_add()"
+    },
+    {
+      "id": 50,
+      "titre": "Ajouter un cône",
+      "description": "Crée un cône 3D.",
+      "code": "bpy.ops.mesh.primitive_cone_add()"
+    },
+    {
+      "id": 51,
+      "titre": "Lire un fichier texte",
+      "description": "Lit un fichier texte externe.",
+      "code": "with open('fichier.txt', 'r') as f:\n    print(f.read())"
+    },
+    {
+      "id": 52,
+      "titre": "Créer un fichier texte",
+      "description": "Écrit un fichier dans le répertoire courant.",
+      "code": "with open('output.txt', 'w') as f:\n    f.write('Hello !')"
+    },
+    {
+      "id": 53,
+      "titre": "Lister addons actifs",
+      "description": "Affiche les addons installés et activés.",
+      "code": "for a in bpy.context.preferences.addons:\n    print(a.module)"
+    },
+    {
+      "id": 54,
+      "titre": "Ajouter un Empty",
+      "description": "Crée un Empty pour organiser la scène.",
+      "code": "bpy.ops.object.empty_add(type='PLAIN_AXES')"
+    },
+    {
+      "id": 55,
+      "titre": "Parentage",
+      "description": "Fait de l’objet sélectionné le parent de l’actif.",
+      "code": "bpy.ops.object.parent_set(type='OBJECT')"
+    },
+    {
+      "id": 56,
+      "titre": "Supprimer parents",
+      "description": "Supprime la relation de parentage.",
+      "code": "bpy.ops.object.parent_clear(type='CLEAR')"
+    },
+    {
+      "id": 57,
+      "titre": "Lister collections",
+      "description": "Affiche toutes les collections de la scène.",
+      "code": "for c in bpy.data.collections:\n    print(c.name)"
+    },
+    {
+      "id": 58,
+      "titre": "Masquer objet",
+      "description": "Cache l’objet actif dans la vue.",
+      "code": "bpy.context.active_object.hide_viewport = True"
+    },
+    {
+      "id": 59,
+      "titre": "Afficher objet",
+      "description": "Montre l’objet actif.",
+      "code": "bpy.context.active_object.hide_viewport = False"
+    },
+    {
+      "id": 60,
+      "titre": "Masquer dans le rendu",
+      "description": "Désactive l’objet dans le rendu.",
+      "code": "bpy.context.active_object.hide_render = True"
+    },
+    {
+      "id": 61,
+      "titre": "Afficher dans le rendu",
+      "description": "Réactive l’objet pour le rendu.",
+      "code": "bpy.context.active_object.hide_render = False"
+    },
+    {
+      "id": 62,
+      "titre": "Ajouter un Bevel",
+      "description": "Ajoute un modificateur Bevel.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Bevel', 'BEVEL')"
+    },
+    {
+      "id": 63,
+      "titre": "Ajouter un Mirror",
+      "description": "Ajoute un modificateur Mirror.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Mirror', 'MIRROR')"
+    },
+    {
+      "id": 64,
+      "titre": "Appliquer tous les modificateurs",
+      "description": "Applique tous les modifiers d’un objet.",
+      "code": "obj = bpy.context.active_object\nfor m in obj.modifiers:\n    bpy.ops.object.modifier_apply(modifier=m.name)"
+    },
+    {
+      "id": 65,
+      "titre": "Créer un driver simple",
+      "description": "Crée un driver pour l’échelle X basé sur la position Y.",
+      "code": "obj = bpy.context.active_object\ndriver = obj.driver_add('scale', 0).driver\ndriver.expression = 'var'\nvar = driver.variables.new()\nvar.name = 'var'\nvar.targets[0].id = obj\nvar.targets[0].data_path = 'location[1]'"
+    },
+    {
+      "id": 66,
+      "titre": "Changer interpolation curves",
+      "description": "Passe toutes les courbes d’anim en interpolation linéaire.",
+      "code": "for fc in bpy.context.active_object.animation_data.action.fcurves:\n    for kp in fc.keyframe_points:\n        kp.interpolation = 'LINEAR'"
+    },
+    {
+      "id": 67,
+      "titre": "Convertir mesh → curve",
+      "description": "Transforme un mesh en courbe.",
+      "code": "bpy.ops.object.convert(target='CURVE')"
+    },
+    {
+      "id": 68,
+      "titre": "Convertir curve → mesh",
+      "description": "Transforme une courbe en mesh.",
+      "code": "bpy.ops.object.convert(target='MESH')"
+    },
+    {
+      "id": 69,
+      "titre": "Ajouter un Array",
+      "description": "Ajoute un modificateur Array.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Array', 'ARRAY')"
+    },
+    {
+      "id": 70,
+      "titre": "Mettre caméra au viewport",
+      "description": "Place la caméra à la vue active.",
+      "code": "bpy.ops.view3d.camera_to_view()"
+    },
+    {
+      "id": 71,
+      "titre": "Lister images",
+      "description": "Affiche les images chargées dans Blender.",
+      "code": "for img in bpy.data.images:\n    print(img.name)"
+    },
+    {
+      "id": 72,
+      "titre": "Changer FPS",
+      "description": "Modifie la cadence d’image.",
+      "code": "bpy.context.scene.render.fps = 30"
+    },
+    {
+      "id": 73,
+      "titre": "Changer frame range",
+      "description": "Définit le début et fin de l’animation.",
+      "code": "scene = bpy.context.scene\nscene.frame_start = 1\nscene.frame_end = 250"
+    },
+    {
+      "id": 74,
+      "titre": "Créer une courbe Bezier",
+      "description": "Ajoute une courbe Bezier simple.",
+      "code": "bpy.ops.curve.primitive_bezier_curve_add()"
+    },
+    {
+      "id": 75,
+      "titre": "Transformer Bezier → droit",
+      "description": "Met les points de la Bézier en mode vector.",
+      "code": "obj = bpy.context.active_object\nfor p in obj.data.splines[0].bezier_points:\n    p.handle_left_type = p.handle_right_type = 'VECTOR'"
+    },
+    {
+      "id": 76,
+      "titre": "Ajouter un Displace",
+      "description": "Modificateur pour déformation procedural.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Displace', 'DISPLACE')"
+    },
+    {
+      "id": 77,
+      "titre": "Créer une texture Clouds",
+      "description": "Crée une texture procédurale pour le Displace.",
+      "code": "tex = bpy.data.textures.new('CloudTex', 'CLOUDS')"
+    },
+    {
+      "id": 78,
+      "titre": "Relier Displace à texture",
+      "description": "Connecte un modificateur à une texture.",
+      "code": "obj = bpy.context.active_object\nmod = obj.modifiers['Displace']\nmod.texture = bpy.data.textures['CloudTex']"
+    },
+    {
+      "id": 79,
+      "titre": "Ajouter rigid body",
+      "description": "Active la physique Rigid Body.",
+      "code": "bpy.ops.rigidbody.object_add()"
+    },
+    {
+      "id": 80,
+      "titre": "Rigid body passif",
+      "description": "Met un objet en passif (immobile).",
+      "code": "bpy.context.active_object.rigid_body.type = 'PASSIVE'"
+    },
+    {
+      "id": 81,
+      "titre": "Rigid body actif",
+      "description": "Transforme l’objet en rigid body dynamique.",
+      "code": "bpy.context.active_object.rigid_body.type = 'ACTIVE'"
+    },
+    {
+      "id": 82,
+      "titre": "Définir masse rigid body",
+      "description": "Ajuste la masse d’un rigid body.",
+      "code": "bpy.context.active_object.rigid_body.mass = 5"
+    },
+    {
+      "id": 83,
+      "titre": "Ajouter un subdiv + apply",
+      "description": "Ajoute un Subdivision puis l’applique.",
+      "code": "obj = bpy.context.active_object\nm = obj.modifiers.new('Sub', 'SUBSURF')\nbpy.ops.object.modifier_apply(modifier=m.name)"
+    },
+    {
+      "id": 84,
+      "titre": "Créer image vierge",
+      "description": "Créer une image vide dans Blender.",
+      "code": "bpy.data.images.new('ImageVide', width=1024, height=1024)"
+    },
+    {
+      "id": 85,
+      "titre": "Changer matériau en emission",
+      "description": "Transforme un matériau en shader émissif.",
+      "code": "mat = bpy.context.active_object.active_material\nmat.use_nodes = True\nnodes = mat.node_tree.nodes\nem = nodes.new('ShaderNodeEmission')"
+    },
+    {
+      "id": 86,
+      "titre": "Créer un node Principled",
+      "description": "Ajoute un Principled BSDF au matériau.",
+      "code": "mat = bpy.context.active_object.active_material\nnodes = mat.node_tree.nodes\nnodes.new('ShaderNodeBsdfPrincipled')"
+    },
+    {
+      "id": 87,
+      "titre": "Définir roughness",
+      "description": "Modifie la rugosité du Principled.",
+      "code": "mat = bpy.context.active_object.active_material\nnodes = mat.node_tree.nodes\nfor n in nodes:\n    if n.type == 'BSDF_PRINCIPLED': n.inputs['Roughness'].default_value = 0.1"
+    },
+    {
+      "id": 88,
+      "titre": "Ajouter un HDRI",
+      "description": "Charge un HDRI dans le World.",
+      "code": "img = bpy.data.images.load('chemin/hdri.exr')\nworld = bpy.context.scene.world\nworld.use_nodes = True\nnodes = world.node_tree.nodes\nenv = nodes.new('ShaderNodeTexEnvironment')\nenv.image = img"
+    },
+    {
+      "id": 89,
+      "titre": "Supprimer tous les materials",
+      "description": "Retire les matériaux de l’objet actif.",
+      "code": "obj = bpy.context.active_object\nobj.data.materials.clear()"
+    },
+    {
+      "id": 90,
+      "titre": "Rotation aléatoire",
+      "description": "Donne une rotation au hasard.",
+      "code": "import random\nobj = bpy.context.active_object\nobj.rotation_euler = (random.random()*3, random.random()*3, random.random()*3)"
+    },
+    {
+      "id": 91,
+      "titre": "Position aléatoire",
+      "description": "Place l’objet à un endroit aléatoire.",
+      "code": "import random\nobj = bpy.context.active_object\nobj.location = (random.uniform(-3, 3), random.uniform(-3, 3), random.uniform(0, 3))"
+    },
+    {
+      "id": 92,
+      "titre": "Échelle uniforme",
+      "description": "Ajuste l’échelle avec une seule valeur.",
+      "code": "obj = bpy.context.active_object\ns = 1.5\nobj.scale = (s, s, s)"
+    },
+    {
+      "id": 93,
+      "titre": "Sélection par nom",
+      "description": "Sélectionne un objet via son nom.",
+      "code": "name = 'Cube'\nobj = bpy.data.objects.get(name)\nif obj:\n    bpy.context.view_layer.objects.active = obj\n    obj.select_set(True)"
+    },
+    {
+      "id": 94,
+      "titre": "Lister vertex count",
+      "description": "Affiche le nombre de vertices.",
+      "code": "obj = bpy.context.active_object\nprint(len(obj.data.vertices))"
+    },
+    {
+      "id": 95,
+      "titre": "Fusionner vertices",
+      "description": "Merge by distance en mode édition.",
+      "code": "bpy.ops.object.mode_set(mode='EDIT')\nbpy.ops.mesh.merge_by_distance()"
+    },
+    {
+      "id": 96,
+      "titre": "Attribuer un material index",
+      "description": "Applique un material-index à une face.",
+      "code": "bpy.ops.object.mode_set(mode='EDIT')\nbpy.ops.mesh.select_all(action='SELECT')\nbpy.ops.mesh.assign_material()"
+    },
+    {
+      "id": 97,
+      "titre": "Extruder la sélection",
+      "description": "Extrude les faces en mode Édition.",
+      "code": "bpy.ops.object.mode_set(mode='EDIT')\nbpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={\"value\": (0, 0, 1)})"
+    },
+    {
+      "id": 98,
+      "titre": "Inverser la sélection",
+      "description": "Inverse les faces sélectionnées.",
+      "code": "bpy.ops.mesh.select_all(action='INVERT')"
+    },
+    {
+      "id": 99,
+      "titre": "Ajouter un Lattice",
+      "description": "Crée un lattice pour déformations globales.",
+      "code": "bpy.ops.object.add(type='LATTICE')"
+    },
+    {
+      "id": 100,
+      "titre": "Ajouter un mod Lattice",
+      "description": "Applique un modificateur Lattice.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Lat', 'LATTICE')"
+    },
+    {
+      "id": 101,
+      "titre": "Créer une armature",
+      "description": "Ajoute un squelette simple.",
+      "code": "bpy.ops.object.armature_add()"
+    },
+    {
+      "id": 102,
+      "titre": "Sélectionner os en pose mode",
+      "description": "Passe en pose mode et sélectionne l’os actif.",
+      "code": "bpy.ops.object.mode_set(mode='POSE')\nbpy.context.active_pose_bone.bone.select = True"
+    },
+    {
+      "id": 103,
+      "titre": "Ajouter un keyframe rot",
+      "description": "Ajoute un keyframe de rotation sur un os.",
+      "code": "bpy.context.active_pose_bone.keyframe_insert('rotation_quaternion', frame=1)"
+    },
+    {
+      "id": 104,
+      "titre": "Modifier weight painting via script",
+      "description": "Change le poids d’un vertex group.",
+      "code": "obj = bpy.context.active_object\nvg = obj.vertex_groups.new(name='Group1')\nvg.add([0,1,2], 1.0, 'ADD')"
+    },
+    {
+      "id": 105,
+      "titre": "Play animation",
+      "description": "Lance l’animation dans Blender.",
+      "code": "bpy.ops.screen.animation_play()"
+    },
+    {
+      "id": 106,
+      "titre": "Stop animation",
+      "description": "Arrête l’animation.",
+      "code": "bpy.ops.screen.animation_cancel()"
+    },
+    {
+      "id": 107,
+      "titre": "Sauvegarder sous",
+      "description": "Sauvegarde le fichier sous un nouveau nom.",
+      "code": "bpy.ops.wm.save_as_mainfile(filepath='nouveau.blend')"
+    },
+    {
+      "id": 108,
+      "titre": "Changer caméra focal length",
+      "description": "Modifie la focale de la caméra.",
+      "code": "cam = bpy.context.active_object.data\ncam.lens = 35"
+    },
+    {
+      "id": 109,
+      "titre": "Ajouter un Light Sun",
+      "description": "Ajoute une lumière directionnelle.",
+      "code": "bpy.ops.object.light_add(type='SUN')"
+    },
+    {
+      "id": 110,
+      "titre": "Ajouter un Light Spot",
+      "description": "Ajoute un spot lumineux.",
+      "code": "bpy.ops.object.light_add(type='SPOT')"
+    },
+    {
+      "id": 111,
+      "titre": "Activer contact shadows",
+      "description": "Active les contact shadows sur une lumière.",
+      "code": "light = bpy.context.active_object.data\nlight.use_contact_shadow = True"
+    },
+    {
+      "id": 112,
+      "titre": "Envoyer console print",
+      "description": "Affiche un message dans la console Blender.",
+      "code": "print('Action du jour exécutée !')"
+    },
+    {
+      "id": 113,
+      "titre": "Lister les scènes",
+      "description": "Affiche toutes les scènes du .blend.",
+      "code": "for s in bpy.data.scenes:\n    print(s.name)"
+    },
+    {
+      "id": 114,
+      "titre": "Créer une nouvelle scène",
+      "description": "Duplique la scène actuelle.",
+      "code": "bpy.ops.scene.new(type='LINK_COPY')"
+    },
+    {
+      "id": 115,
+      "titre": "Changer la scène active",
+      "description": "Active une autre scène.",
+      "code": "bpy.context.window.scene = bpy.data.scenes[1]"
+    },
+    {
+      "id": 116,
+      "titre": "Ajouter un grease pencil",
+      "description": "Ajoute un objet grease pencil.",
+      "code": "bpy.ops.object.gpencil_add()"
+    },
+    {
+      "id": 117,
+      "titre": "Ajouter un modifier solidify",
+      "description": "Ajoute un modificateur Solidify.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Solid', 'SOLIDIFY')"
+    },
+    {
+      "id": 118,
+      "titre": "Ajouter un modificateur Remesh",
+      "description": "Ajoute un Remesh pour changer la topologie.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Remesh', 'REMESH')"
+    },
+    {
+      "id": 119,
+      "titre": "Changer display type",
+      "description": "Modifie l’affichage de l’objet (Wire, Solid...)",
+      "code": "bpy.context.active_object.display_type = 'WIRE'"
+    },
+    {
+      "id": 120,
+      "titre": "Créer bounding box",
+      "description": "Affiche la bounding box de l’objet.",
+      "code": "obj = bpy.context.active_object\nprint(obj.bound_box)"
+    },
+        {
+      "id": 121,
+      "titre": "Lister tous les objets mesh",
+      "description": "Récupère une liste de tous les objets de type MESH dans la scène.",
+      "code": "meshes = [obj for obj in bpy.data.objects if obj.type == 'MESH']\nprint(meshes)"
+    },
+    {
+      "id": 122,
+      "titre": "Appliquer les transformations",
+      "description": "Applique loc/rot/scale sur l'objet actif (équivalent Ctrl+A).",
+      "code": "bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)"
+    },
+    {
+      "id": 123,
+      "titre": "Dupliquer avec offset",
+      "description": "Duplique l'objet actif et le déplace de 2 unités sur X.",
+      "code": "obj = bpy.context.active_object\nnew = obj.copy()\nnew.data = obj.data.copy()\nbpy.context.collection.objects.link(new)\nnew.location.x += 2"
+    },
+    {
+      "id": 124,
+      "titre": "Changer la couleur viewport",
+      "description": "Modifie la couleur de surbrillance viewport de l'objet (sans shader).",
+      "code": "obj = bpy.context.active_object\nobj.color = (1.0, 0.5, 0.2, 1.0)"
+    },
+    {
+      "id": 125,
+      "titre": "Ajouter une keyframe automatique",
+      "description": "Insère une keyframe sur la location de l'objet au frame courant.",
+      "code": "obj = bpy.context.active_object\nobj.keyframe_insert(data_path='location', frame=bpy.context.scene.frame_current)"
+    },
+    {
+      "id": 126,
+      "titre": "Nettoyer les matériaux inutilisés",
+      "description": "Supprime (délink) les matériaux sans utilisateurs pour nettoyage.",
+      "code": "for mat in list(bpy.data.materials):\n  if mat.users == 0:\n    bpy.data.materials.remove(mat)"
+    },
+    {
+      "id": 127,
+      "titre": "Créer une caméra rapide",
+      "description": "Ajoute une caméra positionnée et orientée par défaut.",
+      "code": "bpy.ops.object.camera_add(location=(0, -5, 2))\nbpy.context.object.rotation_euler = (1.1, 0, 0)"
+    },
+    {
+      "id": 128,
+      "titre": "Créer une lumière Sun",
+      "description": "Ajoute une lumière directionnelle (Sun) utile pour lighting rapide.",
+      "code": "bpy.ops.object.light_add(type='SUN', location=(0, 0, 5))\nbpy.context.object.rotation_euler = (0.5, 0, 0)"
+    },
+    {
+      "id": 129,
+      "titre": "Changer la force d'une lumière",
+      "description": "Ajuste l'intensité (energy) de la lumière active.",
+      "code": "light = bpy.context.active_object.data\nlight.energy = 500"
+    },
+    {
+      "id": 130,
+      "titre": "Lister les collections",
+      "description": "Affiche les noms de toutes les collections du fichier.",
+      "code": "print([c.name for c in bpy.data.collections])"
+    },
+    {
+      "id": 131,
+      "titre": "Créer une collection et y déplacer l'objet actif",
+      "description": "Crée une collection et y lie l'objet actif pour organisation.",
+      "code": "col = bpy.data.collections.new('AutoCol')\nbpy.context.scene.collection.children.link(col)\ncol.objects.link(bpy.context.active_object)"
+    },
+    {
+      "id": 132,
+      "titre": "Randomiser la rotation",
+      "description": "Applique une rotation aléatoire à l'objet actif.",
+      "code": "import random\nobj = bpy.context.active_object\nobj.rotation_euler = (random.random()*3.14, random.random()*3.14, random.random()*3.14)"
+    },
+    {
+      "id": 133,
+      "titre": "Créer un plane subdivisé",
+      "description": "Ajoute un plan et le subdivise pour sculpt/displace.",
+      "code": "bpy.ops.mesh.primitive_plane_add()\nbpy.ops.object.mode_set(mode='EDIT')\nbpy.ops.mesh.subdivide(number_cuts=10)\nbpy.ops.object.mode_set(mode='OBJECT')"
+    },
+    {
+      "id": 134,
+      "titre": "Activer Cycles",
+      "description": "Passe le moteur de rendu à Cycles.",
+      "code": "bpy.context.scene.render.engine = 'CYCLES'"
+    },
+    {
+      "id": 135,
+      "titre": "Activer Eevee",
+      "description": "Passe le moteur de rendu à Eevee.",
+      "code": "bpy.context.scene.render.engine = 'BLENDER_EEVEE'"
+    },
+    {
+      "id": 136,
+      "titre": "Changer la résolution du rendu",
+      "description": "Définit la résolution du rendu en une ligne.",
+      "code": "scene = bpy.context.scene\nscene.render.resolution_x = 1920\nscene.render.resolution_y = 1080"
+    },
+    {
+      "id": 137,
+      "titre": "Activer l'échantillonnage adaptatif",
+      "description": "Active l'adaptive sampling pour Cycles (si dispo).",
+      "code": "bpy.context.scene.cycles.use_adaptive_sampling = True"
+    },
+    {
+      "id": 138,
+      "titre": "Créer un shader simple diffuse",
+      "description": "Crée un matériau basique et l'applique à l'objet actif.",
+      "code": "mat = bpy.data.materials.new('QuickMat')\nmat.diffuse_color = (0.0, 0.8, 0.4, 1.0)\nbpy.context.active_object.data.materials.append(mat)"
+    },
+    {
+      "id": 139,
+      "titre": "Supprimer l'objet actif",
+      "description": "Supprime l'objet sélectionné (équivalent X).",
+      "code": "bpy.ops.object.delete()"
+    },
+    {
+      "id": 140,
+      "titre": "Séparer la géométrie par matériaux",
+      "description": "Sépare un mesh en objets selon les matériaux.",
+      "code": "bpy.ops.object.mode_set(mode='EDIT')\nbpy.ops.mesh.separate(type='MATERIAL')\nbpy.ops.object.mode_set(mode='OBJECT')"
+    },
+    {
+      "id": 141,
+      "titre": "Rendre un objet transparent (Eevee)",
+      "description": "Paramètre le matériau pour la transparence en Eevee.",
+      "code": "mat = bpy.context.active_object.active_material\nmat.blend_method = 'BLEND'"
+    },
+    {
+      "id": 142,
+      "titre": "Ajouter Subdivision (level 2)",
+      "description": "Ajoute un modificateur Subsurf avec level 2.",
+      "code": "obj = bpy.context.active_object\nmod = obj.modifiers.new(name='Subd', type='SUBSURF')\nmod.levels = 2"
+    },
+    {
+      "id": 143,
+      "titre": "Ajouter Mirror (X)",
+      "description": "Ajoute un modificateur Mirror sur l'axe X.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new(name='Mirror', type='MIRROR')"
+    },
+    {
+      "id": 144,
+      "titre": "Ajouter Array",
+      "description": "Crée un modificateur Array et règle le count à 5.",
+      "code": "obj = bpy.context.active_object\nmod = obj.modifiers.new('Array','ARRAY')\nmod.count = 5"
+    },
+    {
+      "id": 145,
+      "titre": "Lister les modificateurs",
+      "description": "Affiche la liste des modificateurs de l'objet actif.",
+      "code": "obj = bpy.context.active_object\nprint([m.name for m in obj.modifiers])"
+    },
+    {
+      "id": 146,
+      "titre": "Activer Auto Smooth",
+      "description": "Active l'auto smooth pour un shading plus propre.",
+      "code": "obj = bpy.context.active_object\nobj.data.use_auto_smooth = True"
+    },
+    {
+      "id": 147,
+      "titre": "Ajouter un vertex group",
+      "description": "Crée un groupe de vertex vide sur l'objet actif.",
+      "code": "obj = bpy.context.active_object\nobj.vertex_groups.new(name='Group1')"
+    },
+    {
+      "id": 148,
+      "titre": "Appliquer le scale",
+      "description": "Applique l'échelle pour remettre le scale à 1,1,1.",
+      "code": "bpy.ops.object.transform_apply(scale=True)"
+    },
+    {
+      "id": 149,
+      "titre": "Sauter à un frame",
+      "description": "Change la frame courante de la timeline.",
+      "code": "bpy.context.scene.frame_set(50)"
+    },
+    {
+      "id": 150,
+      "titre": "Créer un Empty",
+      "description": "Ajoute un empty (axes) pour organisation/contrôle.",
+      "code": "bpy.ops.object.empty_add(type='PLAIN_AXES')"
+    },
+    {
+      "id": 151,
+      "titre": "Parenté rapide",
+      "description": "Crée un parent entre l'objet actif et la sélection.",
+      "code": "bpy.ops.object.parent_set()"
+    },
+    {
+      "id": 152,
+      "titre": "Changer la couleur du World",
+      "description": "Modifie la couleur d'arrière-plan de la scène.",
+      "code": "bpy.context.scene.world.color = (0.1, 0.2, 0.4)"
+    },
+    {
+      "id": 153,
+      "titre": "Activer le denoiser viewport",
+      "description": "Active le denoiser en preview pour Cycles.",
+      "code": "bpy.context.scene.cycles.use_preview_denoising = True"
+    },
+    {
+      "id": 154,
+      "titre": "Activer le denoiser final",
+      "description": "Active le denoiser pour le rendu final (OIDN si dispo).",
+      "code": "bpy.context.scene.cycles.use_denoising = True"
+    },
+    {
+      "id": 155,
+      "titre": "Rendre un objet non sélectionnable",
+      "description": "Empêche qu'un objet soit sélectionnable dans le viewport.",
+      "code": "bpy.context.active_object.hide_select = True"
+    },
+    {
+      "id": 156,
+      "titre": "Activer la profondeur de champ",
+      "description": "Active le DOF sur la caméra active et règle la distance.",
+      "code": "cam = bpy.context.scene.camera.data\ncam.dof.use_dof = True\ncam.dof.focus_distance = 5.0"
+    },
+    {
+      "id": 157,
+      "titre": "Créer une courbe Bezier",
+      "description": "Ajoute une courbe Bezier dans la scène.",
+      "code": "bpy.ops.curve.primitive_bezier_curve_add()"
+    },
+    {
+      "id": 158,
+      "titre": "Convertir courbe en mesh",
+      "description": "Convertit la courbe sélectionnée en mesh.",
+      "code": "bpy.ops.object.convert(target='MESH')"
+    },
+    {
+      "id": 159,
+      "titre": "Désactiver ombres pour un objet",
+      "description": "Empêche l'objet d'émettre/recevoir ombres en Cycles.",
+      "code": "obj = bpy.context.active_object\nobj.cycles_visibility.shadow = False"
+    },
+    {
+      "id": 160,
+      "titre": "Créer un HDRI rapide (requiert chemin)",
+      "description": "Ajoute un environment HDRI au World (mettre un chemin valide).",
+      "code": "import bpy\nimg = bpy.data.images.load('/chemin/vers/hdri.hdr')\nworld = bpy.context.scene.world\nworld.use_nodes = True\nnodes = world.node_tree.nodes\nenv = nodes.new('ShaderNodeTexEnvironment')\nenv.image = img\nnodes['Background'].inputs['Color'].default_value = (1,1,1,1)"
+    },
+    {
+      "id": 161,
+      "titre": "Randomiser la scale",
+      "description": "Applique une légère variation d'échelle aléatoire.",
+      "code": "import random\nobj = bpy.context.active_object\ns = 1 + random.random()*0.2\nobj.scale = (s, s, s)"
+    },
+    {
+      "id": 162,
+      "titre": "Ajouter Displace",
+      "description": "Ajoute un modificateur Displace à l'objet actif.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('Disp','DISPLACE')"
+    },
+    {
+      "id": 163,
+      "titre": "Créer un shader émissif",
+      "description": "Crée et applique un matériau émissif simple.",
+      "code": "mat = bpy.data.materials.new('Emit')\nmat.use_nodes = True\nnodes = mat.node_tree.nodes\nem = nodes.new('ShaderNodeEmission')\nmat.node_tree.links.new(em.outputs[0], nodes['Material Output'].inputs[0])\nbpy.context.active_object.data.materials.append(mat)"
+    },
+    {
+      "id": 164,
+      "titre": "Lister les images utilisées",
+      "description": "Affiche la liste des textures/images chargées dans le fichier.",
+      "code": "print([img.name for img in bpy.data.images])"
+    },
+    {
+      "id": 165,
+      "titre": "Recharger toutes les images",
+      "description": "Recharge toutes les images (utile après retouches externes).",
+      "code": "for img in bpy.data.images:\n  img.reload()"
+    },
+    {
+      "id": 166,
+      "titre": "Créer un mesh personnalisé",
+      "description": "Crée un triangle simple via bmesh pour apprendre la création programmatique.",
+      "code": "import bpy, bmesh\nmesh = bpy.data.meshes.new('tri')\nobj = bpy.data.objects.new('tri', mesh)\nbpy.context.collection.objects.link(obj)\nbm = bmesh.new()\nv1 = bm.verts.new((0,0,0))\nv2 = bm.verts.new((1,0,0))\nv3 = bm.verts.new((0,1,0))\nbm.faces.new((v1,v2,v3))\nbm.to_mesh(mesh)\nbm.free()"
+    },
+    {
+      "id": 167,
+      "titre": "Activer les stats viewport",
+      "description": "Affiche les statistiques (verts/faces/objs) dans le viewport 3D.",
+      "code": "bpy.context.space_data.show_statistics = True"
+    },
+    {
+      "id": 168,
+      "titre": "Basculer en wireframe",
+      "description": "Régle rapidement l'affichage en wireframe.",
+      "code": "bpy.context.space_data.shading.type = 'WIREFRAME'"
+    },
+    {
+      "id": 169,
+      "titre": "Basculer en rendered",
+      "description": "Passe le viewport en mode rendu.",
+      "code": "bpy.context.space_data.shading.type = 'RENDERED'"
+    },
+    {
+      "id": 170,
+      "titre": "Ajouter shader translucide",
+      "description": "Crée un matériau translucide (transmission).",
+      "code": "mat = bpy.data.materials.new('Trans')\nmat.use_nodes = True\nbsdf = mat.node_tree.nodes['Principled BSDF']\nbsdf.inputs['Transmission'].default_value = 1.0\nbpy.context.active_object.data.materials.append(mat)"
+    },
+    {
+      "id": 171,
+      "titre": "Verrouiller la transformation",
+      "description": "Bloque la position de l'objet (lock location XYZ).",
+      "code": "obj = bpy.context.active_object\nobj.lock_location = (True, True, True)"
+    },
+    {
+      "id": 172,
+      "titre": "Ajouter smooth shading",
+      "description": "Applique le shading smooth au mesh.",
+      "code": "bpy.ops.object.shade_smooth()"
+    },
+    {
+      "id": 173,
+      "titre": "Ajouter Edge Split",
+      "description": "Ajoute un modificateur Edge Split pour sharp edges.",
+      "code": "obj = bpy.context.active_object\nobj.modifiers.new('EdgeSplit','EDGE_SPLIT')"
+    },
+    {
+      "id": 174,
+      "titre": "Randomiser les matériaux",
+      "description": "Attribue un matériau aléatoire existant à l'objet actif.",
+      "code": "import random\nobj = bpy.context.active_object\nobj.active_material = random.choice(bpy.data.materials)"
+    },
+    {
+      "id": 175,
+      "titre": "Créer shader Glass",
+      "description": "Crée un matériau verre basique et l'applique.",
+      "code": "mat = bpy.data.materials.new('Glass')\nmat.use_nodes = True\nnt = mat.node_tree\ngl = nt.nodes.new('ShaderNodeBsdfGlass')\nnt.links.new(gl.outputs[0], nt.nodes['Material Output'].inputs[0])\nbpy.context.active_object.data.materials.append(mat)"
+    },
+    {
+      "id": 176,
+      "titre": "Créer un objet texte",
+      "description": "Ajoute un objet texte 3D à la scène.",
+      "code": "bpy.ops.object.text_add(location=(0, 0, 1))"
+    },
+    {
+      "id": 177,
+      "titre": "Convertir texte en mesh",
+      "description": "Transforme le texte sélectionné en mesh éditable.",
+      "code": "bpy.ops.object.convert(target='MESH')"
+    },
+    {
+      "id": 178,
+      "titre": "Baker une texture (diffuse)",
+      "description": "Lance un bake diffuse (requiert setup UV et image active).",
+      "code": "bpy.context.scene.cycles.bake_type = 'DIFFUSE'\nbpy.ops.object.bake(type='DIFFUSE')"
+    },
+    {
+      "id": 179,
+      "titre": "Créer un Lattice",
+      "description": "Ajoute un lattice pour déformation globale.",
+      "code": "bpy.ops.object.add(type='LATTICE')"
+    },
+    {
+      "id": 180,
+      "titre": "Ajouter un Hook",
+      "description": "Crée un hook sur la sélection (très pratique pour rigging léger).",
+      "code": "bpy.ops.object.hook_add_newob()"
+    },
+    {
+      "id": 181,
+      "titre": "Changer la vitesse de playback",
+      "description": "Ajuste des paramètres de lecture (ex: audio sync).",
+      "code": "bpy.context.scene.sync_mode = 'AUDIO_SYNC'"
+    },
+    {
+      "id": 182,
+      "titre": "Forcer update de la scène",
+      "description": "Force un rafraîchissement de l'état de la view layer après modifications scriptées.",
+      "code": "bpy.context.view_layer.update()"
+    }
+  ]
+}
